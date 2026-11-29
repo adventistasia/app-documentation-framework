@@ -1183,7 +1183,7 @@ Use this gate to decide whether a coding-agent brief is safe and specific enough
 
 | ID | Criterion | Pass | Partial | Fail |
 |---|---|---|---|---|
-| TB-01 | Source of truth | Names precise authoritative references and precedence where sources conflict. | Names an identifiable authority but omits a locator or relevant precedence. | No identifiable authority, or conflicting sources leave no defensible basis. |
+| TB-01 | Source of truth | Identifies precise, accessible governing sources that supply a usable basis for review; states which source controls when they differ. | Available authoritative evidence supplies a usable basis, but a required source is inaccessible or a locator, governing detail, or precedence is missing. | No accessible authority supplies a defensible basis, including when the controlling source cannot be opened and no available authority settles the rule. |
 | TB-02 | Intended outcome | Names one main observable user or system result. | Points to an observable result but leaves part of it ambiguous. | No identifiable outcome, a conflicting outcome, or only vague improvement language. |
 | TB-03 | Task acceptance checks | States specific, observable expected outcomes for the success path and each case named in the brief. | Some named cases have clear outcomes; one or more are missing or vague. | No usable observable success outcome, or expected outcomes contradict each other. |
 | TB-04 | Scope and boundaries | Defines in-scope and protected areas and permitted reads, edits, commands, tests, and external actions as applicable. | The change boundary is clear, but some permissions are unspecified; do not assume permission. | The change boundary is unclear, or permissions contradict each other. |
@@ -1204,9 +1204,9 @@ Score the **case's presence** at TB-05, its **observable outcome** at TB-03, and
 
 ## Readiness decision
 
-Apply the first matching rule. Do not average scores.
+Apply the brief’s explicit precedence for each discrepancy before testing for conflicts. A discrepancy settled by usable governing evidence is not a conflict for Rule 1. Do not invent precedence or assume an inaccessible controlling rule settles a discrepancy. Apply the first matching rule. Do not average scores.
 
-1. **Not Ready:** TB-01, TB-02, TB-03, TB-04, and TB-06 are critical. If any critical row is Fail, instructions conflict, or a decision needed for implementation or its acceptance checks is unresolved, stop. N/A is invalid for critical rows; if a brief claims it, assess actual evidence and use Partial or Fail as appropriate. Treat unsupported N/A claims on eligible rows the same way.
+1. **Not Ready:** TB-01, TB-02, TB-03, TB-04, and TB-06 are critical. If any critical row is Fail, instructions still conflict after applying the stated precedence, or a decision needed for implementation or its acceptance checks is unresolved, stop. N/A is invalid for critical rows; if a brief claims it, assess actual evidence and use Partial or Fail as appropriate. Treat unsupported N/A claims on eligible rows the same way.
 2. **Ready:** All critical rows are Pass and TB-05, TB-07, and TB-08 are Pass or justified N/A. Rule 1 does not apply.
 3. **Revise:** Every other combination. Return the necessary edits or questions before implementation.
 
@@ -1215,6 +1215,7 @@ Apply the first matching rule. Do not average scores.
 | All rows Pass except TB-08 is Fail | Revise (Rule 3) |
 | TB-02 is Fail and TB-05 is Partial | Not Ready (Rule 1) |
 | All rows Pass but the brief has an unresolved decision that changes expected behavior | Not Ready (Rule 1) |
+| An accessible approved policy explicitly supersedes the old calendar display; the brief gives the expected missing-date outcome but lacks its check (TB-06 Partial) | Revise (Rule 3); the settled discrepancy does not trigger Rule 1 |
 | Critical rows Pass and all other rows Pass or have justified N/A | Ready (Rule 2) |
 
 ## Evaluator prompt
@@ -1228,8 +1229,12 @@ Review this task brief before implementation:
 - Project: [repository name or path]
 
 Read the task and its linked sources. If a required source cannot be opened,
-say which one and where you looked. Do not fill gaps by guessing. Do not
-implement, edit files, or run commands that change project state.
+say which one and where you looked. Score TB-01 from the usable evidence:
+a precise citation alone is not Pass. Use Partial if available authorities
+still supply a usable basis with a gap, or Fail if they leave no defensible
+basis. Apply explicit precedence to discrepancies before checking Rule 1;
+name the controlling evidence and report any conflict it does not settle.
+Do not guess, implement, edit files, or run commands that change project state.
 
 For TB-01 through TB-08, report the score and exact supporting passage or
 the missing evidence and where you looked. For Partial or Fail, give the

@@ -23,6 +23,10 @@ Start here:
 - `examples/lhc_booking_system_example.md` - sample capabilities and workflows for the LHC Booking System
 - `agent_prompts/` - prompts for producing and auditing artifacts
 
+## Before implementation: task brief review
+
+Use the [Task Review Rubric](rubrics/task_brief_review.md) to decide whether a coding-agent brief is ready before work starts. Its readiness verdict is separate from the artifact and package gates used to review submitted documentation.
+
 ## Core principle
 
 A documentation package is acceptable only when it allows an application owner, process owner, or support owner to answer:
